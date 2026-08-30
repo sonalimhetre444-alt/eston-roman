@@ -4,6 +4,7 @@ import {
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 
 import { Layout } from "@/components/Layout";
 import { AboutPage } from "@/pages/About";
@@ -71,5 +72,10 @@ declare module "@tanstack/react-router" {
 }
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Analytics />
+    </>
+  );
 }
