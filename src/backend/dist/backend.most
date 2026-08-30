@@ -1,0 +1,59 @@
+// Version: 4.0.0
+type ContactCategory__379331832 = {#Distributor; #General; #Media; #Retail};
+type ContactCategory__618328416 = {#Distributor; #General; #Media; #Retail};
+type Contact__307897461 =
+  {
+    category : ContactCategory__618328416;
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    message : Text;
+    name : Text
+  };
+type Contact__518540819 =
+  {
+    category : ContactCategory__379331832;
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    message : Text;
+    name : Text
+  };
+type List__1004628775<T> =
+  {
+    var blockIndex : Nat__58649523;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__58649523
+  };
+type List__89170296<T> = List__1004628775<T>;
+type Nat__58649523 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__816907118 =
+  {
+    contacts : List__89170296<Contact__307897461>;
+    nextContactId : {var next : Nat};
+    nextSubscriberId : {var next : Nat};
+    subscribers : List__89170296<Subscriber__589589018>
+  };
+type OldActor__792294613 = {};
+type Subscriber__133467958 = {createdAt : Int; email : Text; id : Nat};
+type Subscriber__589589018 = {createdAt : Int; email : Text; id : Nat};
+{
+  "20260830_000000" : (_old : OldActor__792294613) -> NewActor__816907118
+}
+actor  {
+  stable contacts :
+    {
+      var blockIndex : Nat__58649523;
+      var blocks : [var [var ?Contact__518540819]];
+      var elementIndex : Nat__58649523
+    };
+  stable nextContactId : {var next : Nat};
+  stable nextSubscriberId : {var next : Nat};
+  stable subscribers :
+    {
+      var blockIndex : Nat__58649523;
+      var blocks : [var [var ?Subscriber__133467958]];
+      var elementIndex : Nat__58649523
+    }
+};
